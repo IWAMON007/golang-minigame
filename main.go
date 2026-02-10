@@ -6,10 +6,9 @@ import (
 )
 
 func main() {
-	// このままでは、undefined: player.Playerとなる
 	p := player.Player{}
 
-	playerThreeNumber, err := selectNumber()
+	playerThreeNumber, err := p.SelectNumber()
 
 	if err != nil {
 		fmt.Println(err)
