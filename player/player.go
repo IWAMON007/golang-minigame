@@ -35,14 +35,14 @@ func (p player) selectNumber() ([3]int, error) {
 		p.threeNumber[i] = n
 	}
 
-	if err = checkDuplicateNumbers(&p.threeNumber); err != nil {
+	if err = p.checkDuplicateNumbers(&p.threeNumber); err != nil {
 		return p.threeNumber, err
 	}
 
 	return p.threeNumber, nil
 }
 
-func checkDuplicateNumbers(num *[3]int) error {
+func (p player) checkDuplicateNumbers(num *[3]int) error {
 	for i := range 3 {
 		if num[i%3] == num[(i+1)%3] {
 			return errors.New("数値が重複しています")
