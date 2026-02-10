@@ -6,11 +6,20 @@ import (
 	"strconv"
 )
 
-type Player struct {
+// 先頭を小文字にすることで、プライベート設定にする
+type player struct {
 	threeNumber [3]int
 }
 
-func (p Player) SelectNumber() ([3]int, error) {
+// playerをプライベートに設定したので、関数で構造体を生成・取得
+// コンストラクタとして作用
+func NewPlayer() *player {
+	return &player{}
+}
+
+// ポインタレシーバにする
+// メソッドが直接、値を更新することが明確になる
+func (p *player) SelectNumber() ([3]int, error) {
 	var input string
 
 	fmt.Println("----Playre----")
@@ -18,6 +27,8 @@ func (p Player) SelectNumber() ([3]int, error) {
 	_, err := fmt.Scanf("%s", &input)
 
 	if err != nil {
+		// ポインタレシーバにすることで、ポインタ参照扱いになる
+		// (*p).threeNumberでもいいが、省略できる
 		return p.threeNumber, errors.New("入力エラーです。")
 	}
 
@@ -35,16 +46,17 @@ func (p Player) SelectNumber() ([3]int, error) {
 		p.threeNumber[i] = n
 	}
 
-	if err = p.checkDuplicateNumbers(&p.threeNumber); err != nil {
+	if err = p.checkDuplicateNumbers(); err != nil {
 		return p.threeNumber, err
 	}
 
 	return p.threeNumber, nil
 }
 
-func (p Player) checkDuplicateNumbers(num *[3]int) error {
+// ポインター参照にすることで、引数を省略できる。
+func (p *player) checkDuplicateNumbers() error {
 	for i := range 3 {
-		if num[i%3] == num[(i+1)%3] {
+		if p.threeNumber[i%3] == p.threeNumber[(i+1)%3] {
 			return errors.New("数値が重複しています")
 		}
 	}
