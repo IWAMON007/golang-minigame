@@ -6,11 +6,11 @@ import (
 	"strconv"
 )
 
-type player struct {
+type Player struct {
 	threeNumber [3]int
 }
 
-func (p player) selectNumber() ([3]int, error) {
+func (p Player) SelectNumber() ([3]int, error) {
 	var input string
 
 	fmt.Println("----Playre----")
@@ -42,7 +42,7 @@ func (p player) selectNumber() ([3]int, error) {
 	return p.threeNumber, nil
 }
 
-func (p player) checkDuplicateNumbers(num *[3]int) error {
+func (p Player) checkDuplicateNumbers(num *[3]int) error {
 	for i := range 3 {
 		if num[i%3] == num[(i+1)%3] {
 			return errors.New("数値が重複しています")
