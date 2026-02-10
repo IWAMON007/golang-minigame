@@ -41,3 +41,13 @@ func (p player) selectNumber() ([3]int, error) {
 
 	return p.threeNumber, nil
 }
+
+func checkDuplicateNumbers(num *[3]int) error {
+	for i := range 3 {
+		if num[i%3] == num[(i+1)%3] {
+			return errors.New("数値が重複しています")
+		}
+	}
+
+	return nil
+}
