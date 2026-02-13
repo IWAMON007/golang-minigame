@@ -6,8 +6,12 @@ import (
 	"strconv"
 )
 
+const (
+	maxNumber = 3
+)
+
 type player struct {
-	threeNumber [3]int
+	threeNumber [maxNumber]int
 }
 
 func NewPlayer() *player {
@@ -17,7 +21,7 @@ func NewPlayer() *player {
 func (p *player) ShowNumber() {
 	fmt.Printf("Player Number : ")
 
-	for i := range 3 {
+	for i := range maxNumber {
 		fmt.Print(p.threeNumber[i])
 	}
 
@@ -36,11 +40,11 @@ func (p *player) SelectNumber() error {
 		return errors.New("入力エラーです。")
 	}
 
-	if 3 != len(input) {
+	if maxNumber != len(input) {
 		return errors.New("数値は３桁です。")
 	}
 
-	for i := range 3 {
+	for i := range maxNumber {
 		n, err := strconv.Atoi(string(input[i]))
 
 		if err != nil {
@@ -58,7 +62,7 @@ func (p *player) SelectNumber() error {
 }
 
 func (p *player) checkDuplicateNumbers() error {
-	for i := range 3 {
+	for i := range maxNumber {
 		if p.threeNumber[i%3] == p.threeNumber[(i+1)%3] {
 			return errors.New("数値が重複しています")
 		}
