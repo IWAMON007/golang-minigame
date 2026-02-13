@@ -2,13 +2,16 @@ package main
 
 import (
 	"fmt"
-	"player/player"
+	"mygame/cpu"
+	"mygame/player"
 )
 
 func main() {
 	p := player.NewPlayer()
+	c := cpu.NewCpu()
 
-	// 戻り値を削減
+	c.RandomSelectNumber()
+
 	err := p.SelectNumber()
 
 	if err != nil {
@@ -16,6 +19,5 @@ func main() {
 		return
 	}
 
-	// スッキリ
 	p.ShowNumber()
 }
