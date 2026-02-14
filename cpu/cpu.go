@@ -16,6 +16,10 @@ func NewCpu() *cpu {
 	return &cpu{}
 }
 
+func (c *cpu) GetNumber() [3]int {
+	return c.threeNumber
+}
+
 func (c *cpu) RandomSelectNumber() {
 	var selectableNumber []int = []int{0, 1, 2, 3, 4, 5, 6, 7, 8, 9}
 

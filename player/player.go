@@ -18,14 +18,8 @@ func NewPlayer() *player {
 	return &player{}
 }
 
-func (p *player) ShowNumber() {
-	fmt.Printf("Player Number : ")
-
-	for i := range maxNumber {
-		fmt.Print(p.threeNumber[i])
-	}
-
-	fmt.Println()
+func (p *player) GetNumber() [3]int {
+	return p.threeNumber
 }
 
 // ShowNumber()の追加により、戻り値のthreeNumberを省略

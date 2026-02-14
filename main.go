@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"mygame/cpu"
 	"mygame/player"
+	"mygame/show"
 )
 
 func main() {
@@ -19,5 +20,6 @@ func main() {
 		return
 	}
 
-	p.ShowNumber()
+	show.ShowNumber(p.GetNumber(), true)
+	show.ShowNumber(c.GetNumber(), false)
 }
