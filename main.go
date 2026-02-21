@@ -13,14 +13,20 @@ func main() {
 
 	c.RandomSelectNumber()
 
-	err := p.SelectNumber()
+	err := p.SelectThreeNumber()
 
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
 
-	// インターフェースを使い、違うインスタンスを同じメソッドで利用
+	err = p.SelectGuessNumber()
+
+	if err != nil {
+		fmt.Println(err)
+		return
+	}
+
 	show.ShowNumber(p)
 	show.ShowNumber(c)
 }
