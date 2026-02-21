@@ -20,6 +20,7 @@ func main() {
 		return
 	}
 
-	show.ShowNumber(p.GetNumber(), true)
-	show.ShowNumber(c.GetNumber(), false)
+	// インターフェースを使い、違うインスタンスを同じメソッドで利用
+	show.ShowNumber(p)
+	show.ShowNumber(c)
 }

@@ -8,15 +8,18 @@ const (
 	maxNumber = 3
 )
 
-func ShowNumber(num [3]int, isPlayer bool) {
-	if isPlayer {
-		fmt.Printf("Player Number : ")
-	} else {
-		fmt.Printf("CPU Number : ")
-	}
+// unitは、Name()とNumber()を持つ型を表すインターフェース
+// これらのメソッドを実装していれば、どんな型でもunitとして扱える
+type unit interface {
+	Name() string
+	Number() [maxNumber]int
+}
 
-	for i := range num {
-		fmt.Print(num[i])
+func ShowNumber(u unit) {
+	fmt.Printf("%s: ", u.Name())
+
+	for _, n := range u.Number() {
+		fmt.Print(n)
 	}
 
 	fmt.Println()

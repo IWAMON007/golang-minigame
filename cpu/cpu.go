@@ -9,14 +9,21 @@ const (
 )
 
 type cpu struct {
+	name        string
 	threeNumber [maxNumber]int
 }
 
 func NewCpu() *cpu {
-	return &cpu{}
+	return &cpu{name: "CPU"}
 }
 
-func (c *cpu) GetNumber() [3]int {
+// getter Go言語の場合先頭にGetはつけない
+func (c *cpu) Name() string {
+	return c.name
+}
+
+// getter Go言語の場合先頭にGetはつけない
+func (c *cpu) Number() [maxNumber]int {
 	return c.threeNumber
 }
 

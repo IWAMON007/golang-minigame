@@ -11,18 +11,24 @@ const (
 )
 
 type player struct {
+	name        string
 	threeNumber [maxNumber]int
 }
 
 func NewPlayer() *player {
-	return &player{}
+	return &player{name: "Player"}
 }
 
-func (p *player) GetNumber() [3]int {
+// getter Go言語の場合先頭にGetはつけない
+func (p *player) Name() string {
+	return p.name
+}
+
+// getter Go言語の場合先頭にGetはつけない
+func (p *player) Number() [maxNumber]int {
 	return p.threeNumber
 }
 
-// ShowNumber()の追加により、戻り値のthreeNumberを省略
 func (p *player) SelectNumber() error {
 	var input string
 
