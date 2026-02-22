@@ -15,12 +15,15 @@ type unit interface {
 }
 
 func ShowNumber(u unit) {
-	fmt.Printf("%s: ", u.Name())
+	fmt.Println()
+	fmt.Printf(" --- %s  --- \n", u.Name())
+	fmt.Printf("| Number : ")
 
 	for _, n := range u.Number() {
 		fmt.Print(n)
 	}
 
+	fmt.Println(" |\n --------------")
 	fmt.Println()
 }
 

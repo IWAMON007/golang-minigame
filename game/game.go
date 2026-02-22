@@ -3,6 +3,7 @@ package game
 import (
 	"fmt"
 	"mygame/cpu"
+	"mygame/judge"
 	"mygame/player"
 	"mygame/show"
 )
@@ -19,6 +20,7 @@ func (g *game) Run() {
 	// インスタンス生成
 	p := player.NewPlayer()
 	c := cpu.NewCpu()
+	j := judge.NewJudge()
 
 	// cpuの数字を選択
 	c.RandomSelectNumber()
@@ -48,6 +50,10 @@ func (g *game) Run() {
 		}
 
 		// 推測の判定
+		if j.JudgeNumber(p, c) {
+			g.gameLoop = false
+			break
+		}
 		// cpuが推測
 		// 推測の判定
 	}
