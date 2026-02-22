@@ -1,32 +1,11 @@
 package main
 
 import (
-	"fmt"
-	"mygame/cpu"
-	"mygame/player"
-	"mygame/show"
+	"mygame/game"
 )
 
 func main() {
-	p := player.NewPlayer()
-	c := cpu.NewCpu()
+	g := game.NewGame()
 
-	c.RandomSelectNumber()
-
-	err := p.SelectThreeNumber()
-
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
-
-	err = p.SelectGuessNumber()
-
-	if err != nil {
-		fmt.Println(err)
-		return
-	}
-
-	show.ShowNumber(p)
-	show.ShowNumber(c)
+	g.Run()
 }
